@@ -1,6 +1,60 @@
 [package]
-name = "tencentcloud-sms-client"
+name = "tencentcloud-sms"
 version = "0.1.0"
 edition = "2024"
+authors = ["ZhengLongbing <1211998648@qq.com>"]
+description = "腾讯云短信服务 Rust SDK - 类型安全、异步高性能的短信 API 客户端"
+license = "MIT"
+repository = "https://github.com/zhenglongbing/tencentcloud-sms-rust"
+keywords = ["tencent", "sms", "cloud", "async", "sdk"]
+categories = ["api-bindings", "asynchronous"]
+readme = "README.md"
+
+[features]
+default = []
+# 日志功能（可选）
+logging = ["dep:tracing"]
 
 [dependencies]
+# HTTP客户端 (异步,支持连接池)
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+
+# 异步运行时
+tokio = { version = "1.49", features = ["macros", "time"] }
+
+# 序列化/反序列化
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# 签名计算 - SHA256和HMAC
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
+
+# 时间处理 (UTC时间戳和日期格式化)
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+# 错误处理
+thiserror = "2"
+
+# Builder模式简化 - typed-builder提供编译期检查
+typed-builder = "0.23"
+
+# 数据验证
+validator = { version = "0.20", features = ["derive"] }
+
+# 日志记录（可选功能）
+tracing = { version = "0.1", optional = true }
+
+# 随机数生成（用于退避抖动）
+rand = "0.9"
+
+# 敏感信息保护
+secrecy = { version = "0.10", features = ["serde"] }
+
+[dev-dependencies]
+tokio = { version = "1.48", features = ["full", "test-util"] }
+wiremock = "0.6"
+serde_json = "1.0"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dotenvy = "0.15"
